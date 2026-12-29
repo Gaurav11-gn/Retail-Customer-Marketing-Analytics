@@ -1,0 +1,681 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"fact_transactions\",\"dim_product\",\"rfm_segments\",\"hh_demographic\",\"campaign_desc\",\"campaign_table\",\"coupon_redempt\",\"retention\",\"basket_pairs\",\"DataFolder\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Users\\H P\\Downloads\\Retail-Customer-Marketing-Analytics\\Retail-Customer-Marketing-Analytics\\dataset\\\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "ccd3f5d3-c633-48d0-8aaa-6a5e0d24f345"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fact_transactions_dim_product",
+        "fromColumn": "PRODUCT_ID",
+        "fromTable": "fact_transactions",
+        "toColumn": "PRODUCT_ID",
+        "toTable": "dim_product"
+      },
+      {
+        "name": "fact_transactions_rfm_segments",
+        "fromColumn": "household_key",
+        "fromTable": "fact_transactions",
+        "toColumn": "household_key",
+        "toTable": "rfm_segments"
+      },
+      {
+        "name": "campaign_table_rfm_segments",
+        "fromColumn": "household_key",
+        "fromTable": "campaign_table",
+        "toColumn": "household_key",
+        "toTable": "rfm_segments"
+      },
+      {
+        "name": "coupon_redempt_rfm_segments",
+        "fromColumn": "household_key",
+        "fromTable": "coupon_redempt",
+        "toColumn": "household_key",
+        "toTable": "rfm_segments"
+      },
+      {
+        "name": "retention_rfm_segments",
+        "fromColumn": "household_key",
+        "fromTable": "retention",
+        "toColumn": "household_key",
+        "toTable": "rfm_segments"
+      },
+      {
+        "name": "campaign_table_campaign_desc",
+        "fromColumn": "CAMPAIGN",
+        "fromTable": "campaign_table",
+        "toColumn": "CAMPAIGN",
+        "toTable": "campaign_desc"
+      },
+      {
+        "name": "coupon_redempt_campaign_desc",
+        "fromColumn": "CAMPAIGN",
+        "fromTable": "coupon_redempt",
+        "toColumn": "CAMPAIGN",
+        "toTable": "campaign_desc"
+      },
+      {
+        "name": "hh_demographic_rfm_segments",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "household_key",
+        "fromTable": "hh_demographic",
+        "toColumn": "household_key",
+        "toTable": "rfm_segments"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "fact_transactions",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Exception"
+          }
+        ],
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "bb8471dc-d3e4-4e7d-9777-ec039aece4c2",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BASKET_ID",
+            "dataType": "int64",
+            "lineageTag": "7af3da08-12a4-4b02-a87f-182c128929e0",
+            "sourceColumn": "BASKET_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DAY",
+            "dataType": "int64",
+            "lineageTag": "00e054da-fb4f-4135-b7ca-0d562590dcd4",
+            "sourceColumn": "DAY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PRODUCT_ID",
+            "dataType": "int64",
+            "lineageTag": "9c0af11a-8805-403c-b806-398c93b6da38",
+            "sourceColumn": "PRODUCT_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "QUANTITY",
+            "dataType": "int64",
+            "lineageTag": "7dd867e2-69bc-4578-9141-cbb60e0c0a33",
+            "sourceColumn": "QUANTITY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SALES_VALUE",
+            "dataType": "double",
+            "lineageTag": "bc2e9d40-49c0-41b1-b117-332f846f7a7e",
+            "sourceColumn": "SALES_VALUE",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WEEK_NO",
+            "dataType": "int64",
+            "lineageTag": "c65b506f-097d-48ac-9847-e9f22820008e",
+            "sourceColumn": "WEEK_NO",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "21a56c31-b7de-404c-ad50-795a09c62014",
+        "measures": [
+          {
+            "name": "Total Sales",
+            "expression": "SUM ( fact_transactions[SALES_VALUE] )",
+            "formatString": "#,0.00",
+            "lineageTag": "2efe4c96-cae2-47ec-a9f2-1b3ad39c7821"
+          },
+          {
+            "name": "Total Baskets",
+            "expression": "DISTINCTCOUNT ( fact_transactions[BASKET_ID] )",
+            "formatString": "#,0",
+            "lineageTag": "9f21a72a-136c-4860-9b6c-c89d4be3500c"
+          },
+          {
+            "name": "Active Households",
+            "expression": "DISTINCTCOUNT ( fact_transactions[household_key] )",
+            "formatString": "#,0",
+            "lineageTag": "ca35e9a5-4552-4b13-917c-8a102ad3abc6"
+          },
+          {
+            "name": "Average Basket Value",
+            "expression": "DIVIDE ( [Total Sales], [Total Baskets] )",
+            "formatString": "#,0.00",
+            "lineageTag": "54c903e1-4abc-4044-a677-01935edb1cf1"
+          },
+          {
+            "name": "Repeat Purchase Rate",
+            "expression": "DIVIDE ( COUNTROWS ( FILTER ( VALUES ( fact_transactions[household_key] ), CALCULATE ( DISTINCTCOUNT ( fact_transactions[DAY] ) ) >= 2 ) ), [Active Households] )",
+            "formatString": "0.0%",
+            "lineageTag": "80399ff7-6b9e-4e95-b75f-0fea74b9e686"
+          },
+          {
+            "name": "Buying Households",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( fact_transactions[household_key] ), fact_transactions[QUANTITY] > 0 )",
+            "formatString": "#,0",
+            "lineageTag": "9ef37f42-e78e-459a-b7be-31731e256698"
+          },
+          {
+            "name": "Product Repeat Rate",
+            "expression": "VAR Buyers = CALCULATETABLE ( VALUES ( fact_transactions[household_key] ), fact_transactions[QUANTITY] > 0 ) RETURN DIVIDE ( COUNTROWS ( FILTER ( Buyers, CALCULATE ( DISTINCTCOUNT ( fact_transactions[DAY] ), fact_transactions[QUANTITY] > 0 ) >= 2 ) ), COUNTROWS ( Buyers ) )",
+            "formatString": "0.0%",
+            "lineageTag": "455d609f-75d0-47bf-81e5-e511f575e1bb"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_transactions",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\transaction_data.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"BASKET_ID\", \"DAY\", \"PRODUCT_ID\", \"QUANTITY\", \"SALES_VALUE\", \"WEEK_NO\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"BASKET_ID\", Int64.Type}, {\"DAY\", Int64.Type}, {\"PRODUCT_ID\", Int64.Type}, {\"QUANTITY\", Int64.Type}, {\"SALES_VALUE\", type number}, {\"WEEK_NO\", Int64.Type}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "columns": [
+          {
+            "name": "PRODUCT_ID",
+            "dataType": "int64",
+            "lineageTag": "24d82245-8d51-4875-849d-6362241d8818",
+            "sourceColumn": "PRODUCT_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DEPARTMENT",
+            "dataType": "string",
+            "lineageTag": "4e886a6a-b87a-4225-ade2-fc0286d5f8da",
+            "sourceColumn": "DEPARTMENT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BRAND",
+            "dataType": "string",
+            "lineageTag": "900da289-202d-4805-89d3-9f9a52c40632",
+            "sourceColumn": "BRAND",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "COMMODITY_DESC",
+            "dataType": "string",
+            "lineageTag": "a1af303b-faf1-4789-a50f-ca2a84bbe110",
+            "sourceColumn": "COMMODITY_DESC",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SUB_COMMODITY_DESC",
+            "dataType": "string",
+            "lineageTag": "ce056b71-e318-4226-a049-a29f86790209",
+            "sourceColumn": "SUB_COMMODITY_DESC",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "e1ac7352-1159-4565-b6d7-caba2291bc0c",
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\product.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"PRODUCT_ID\", \"DEPARTMENT\", \"BRAND\", \"COMMODITY_DESC\", \"SUB_COMMODITY_DESC\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"PRODUCT_ID\", Int64.Type}, {\"DEPARTMENT\", type text}, {\"BRAND\", type text}, {\"COMMODITY_DESC\", type text}, {\"SUB_COMMODITY_DESC\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "rfm_segments",
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "86949e4f-1184-46f7-afc1-fc198902c338",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "recency",
+            "dataType": "int64",
+            "lineageTag": "dd3368dc-8ae3-49a6-b135-405eea3f0c13",
+            "sourceColumn": "recency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "frequency",
+            "dataType": "int64",
+            "lineageTag": "2ae2afe0-6dda-41ec-bfb9-65ce106dbf47",
+            "sourceColumn": "frequency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monetary",
+            "dataType": "double",
+            "lineageTag": "303612fe-6e67-4e08-b0fa-b2db4bb306fc",
+            "sourceColumn": "monetary",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "lineageTag": "5a0eeac4-1349-4e11-95d2-d8d557dc74b2",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "4ca4fb6e-dab3-4a61-b8ea-7732a19e8aa0",
+        "partitions": [
+          {
+            "name": "rfm_segments",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.BeforeDelimiter(Text.TrimEnd(DataFolder, \"\\\"), \"\\\", {0, RelativePosition.FromEnd}) & \"\\reports\\rfm_segments.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"RECENCY\", \"FREQUENCY\", \"MONETARY\", \"SEGMENT\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"RECENCY\", Int64.Type}, {\"FREQUENCY\", Int64.Type}, {\"MONETARY\", type number}, {\"SEGMENT\", type text}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}, {\"RECENCY\", \"recency\"}, {\"FREQUENCY\", \"frequency\"}, {\"MONETARY\", \"monetary\"}, {\"SEGMENT\", \"segment\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "hh_demographic",
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "17c25654-bdcc-4d9a-94a0-cdb5cf54af0a",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "INCOME_DESC",
+            "dataType": "string",
+            "lineageTag": "b57a827a-aa91-4f70-8b6f-958bf3fc8d88",
+            "sourceColumn": "INCOME_DESC",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AGE_DESC",
+            "dataType": "string",
+            "lineageTag": "8f0dd4b8-a848-4c2b-ad00-2634b0db41b7",
+            "sourceColumn": "AGE_DESC",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d5e7f638-5a9c-45d7-ab87-bdb8a8a55f40",
+        "partitions": [
+          {
+            "name": "hh_demographic",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\hh_demographic.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"INCOME_DESC\", \"AGE_DESC\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"INCOME_DESC\", type text}, {\"AGE_DESC\", type text}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "campaign_desc",
+        "columns": [
+          {
+            "name": "DESCRIPTION",
+            "dataType": "string",
+            "lineageTag": "797cf489-4515-4e98-bfd9-0c62e80f3d18",
+            "sourceColumn": "DESCRIPTION",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CAMPAIGN",
+            "dataType": "int64",
+            "lineageTag": "57cff667-6217-4b1f-befb-0047b2e312a7",
+            "sourceColumn": "CAMPAIGN",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "483c76e6-e97e-4b50-b9ba-19d715ca16a8",
+        "partitions": [
+          {
+            "name": "campaign_desc",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\campaign_desc.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"DESCRIPTION\", \"CAMPAIGN\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"DESCRIPTION\", type text}, {\"CAMPAIGN\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "campaign_table",
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "a3e14ad5-5123-41db-a5a7-e45aae7336b2",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CAMPAIGN",
+            "dataType": "int64",
+            "lineageTag": "ce990122-3b2e-444d-a549-8b33fa442fd4",
+            "sourceColumn": "CAMPAIGN",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b363d56e-e1dc-4065-8e84-bb77114a186d",
+        "measures": [
+          {
+            "name": "Campaign Assignments",
+            "expression": "COUNTROWS ( campaign_table )",
+            "formatString": "#,0",
+            "lineageTag": "fe6fbcb5-5c31-43a0-a65e-701d7c8fc78a"
+          },
+          {
+            "name": "Household Redemption Rate",
+            "expression": "VAR A = SUMMARIZE ( campaign_table, campaign_table[household_key], campaign_table[CAMPAIGN] ) VAR R = SUMMARIZE ( coupon_redempt, coupon_redempt[household_key], coupon_redempt[CAMPAIGN] ) RETURN DIVIDE ( COUNTROWS ( INTERSECT ( A, R ) ) + 0, COUNTROWS ( A ) )",
+            "formatString": "0.0%",
+            "lineageTag": "8e4b0c2d-aa67-4fd2-b021-2e7b9f6f7938"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "campaign_table",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\campaign_table.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"CAMPAIGN\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"CAMPAIGN\", Int64.Type}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "coupon_redempt",
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "7de790e0-c408-46d3-8f9c-c8815ad0726b",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DAY",
+            "dataType": "int64",
+            "lineageTag": "fffdea7c-ad34-4405-8f33-87f6db12ed89",
+            "sourceColumn": "DAY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CAMPAIGN",
+            "dataType": "int64",
+            "lineageTag": "e70929da-ef7c-4e2a-8263-5647eee215a0",
+            "sourceColumn": "CAMPAIGN",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0ba7f9ba-d205-4793-8576-b8ed4604dc01",
+        "measures": [
+          {
+            "name": "Coupon Redemptions",
+            "expression": "COUNTROWS ( coupon_redempt )",
+            "formatString": "#,0",
+            "lineageTag": "0279fa43-ac14-4b14-95f6-c7f3072cdad7"
+          },
+          {
+            "name": "Redeeming Households",
+            "expression": "DISTINCTCOUNT ( coupon_redempt[household_key] )",
+            "formatString": "#,0",
+            "lineageTag": "6db6cb7c-f1f6-495c-b6fa-a99913abd438"
+          },
+          {
+            "name": "Avg Sales 56 Days Before",
+            "expression": "VAR LastDay = CALCULATE ( MAX ( fact_transactions[DAY] ), ALL ( fact_transactions ) ) RETURN AVERAGEX ( VALUES ( coupon_redempt[household_key] ), VAR H = coupon_redempt[household_key] VAR F = CALCULATE ( MIN ( coupon_redempt[DAY] ) ) RETURN IF ( F > 56 && F + 56 <= LastDay, CALCULATE ( SUM ( fact_transactions[SALES_VALUE] ), rfm_segments[household_key] = H, fact_transactions[DAY] >= F - 56 && fact_transactions[DAY] < F ) + 0 ) )",
+            "formatString": "#,0.00",
+            "lineageTag": "50e7fca9-6d06-4ca9-82ff-4926c2cf7510"
+          },
+          {
+            "name": "Avg Sales 56 Days After",
+            "expression": "VAR LastDay = CALCULATE ( MAX ( fact_transactions[DAY] ), ALL ( fact_transactions ) ) RETURN AVERAGEX ( VALUES ( coupon_redempt[household_key] ), VAR H = coupon_redempt[household_key] VAR F = CALCULATE ( MIN ( coupon_redempt[DAY] ) ) RETURN IF ( F > 56 && F + 56 <= LastDay, CALCULATE ( SUM ( fact_transactions[SALES_VALUE] ), rfm_segments[household_key] = H, fact_transactions[DAY] > F && fact_transactions[DAY] <= F + 56 ) + 0 ) )",
+            "formatString": "#,0.00",
+            "lineageTag": "d3c0167d-68ee-4276-b0f2-1577b8c10abd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "coupon_redempt",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, \"\\\") & \"\\coupon_redempt.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"DAY\", \"CAMPAIGN\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"DAY\", Int64.Type}, {\"CAMPAIGN\", Int64.Type}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "retention",
+        "columns": [
+          {
+            "name": "household_key",
+            "dataType": "int64",
+            "lineageTag": "357dc2ba-a594-4092-adf1-55056484f603",
+            "sourceColumn": "household_key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period",
+            "dataType": "int64",
+            "lineageTag": "6323b5d9-4941-4ac8-872f-35bfd3f2a825",
+            "sourceColumn": "period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cohort",
+            "dataType": "int64",
+            "lineageTag": "22a86f8b-f718-4226-b84d-b71ed227a5e2",
+            "sourceColumn": "cohort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "periods_since_first",
+            "dataType": "int64",
+            "lineageTag": "4efbe65b-1dc2-4b87-a81e-24160c050da2",
+            "sourceColumn": "periods_since_first",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c181b303-83ff-464e-bbe7-56f539d1b578",
+        "measures": [
+          {
+            "name": "Retention Rate",
+            "expression": "DIVIDE ( DISTINCTCOUNT ( retention[household_key] ), CALCULATE ( DISTINCTCOUNT ( retention[household_key] ), ALLEXCEPT ( retention, retention[cohort] ), retention[periods_since_first] = 0 ) )",
+            "formatString": "0%",
+            "lineageTag": "358e801f-b00f-481d-b6f1-fc8d8b3ca8be"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "retention",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.BeforeDelimiter(Text.TrimEnd(DataFolder, \"\\\"), \"\\\", {0, RelativePosition.FromEnd}) & \"\\reports\\retention.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"HOUSEHOLD_KEY\", \"PERIOD\", \"COHORT\", \"PERIODS_SINCE_FIRST\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"HOUSEHOLD_KEY\", Int64.Type}, {\"PERIOD\", Int64.Type}, {\"COHORT\", Int64.Type}, {\"PERIODS_SINCE_FIRST\", Int64.Type}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"HOUSEHOLD_KEY\", \"household_key\"}, {\"PERIOD\", \"period\"}, {\"COHORT\", \"cohort\"}, {\"PERIODS_SINCE_FIRST\", \"periods_since_first\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "basket_pairs",
+        "columns": [
+          {
+            "name": "item_a",
+            "dataType": "string",
+            "lineageTag": "8f5b2a59-37cc-4dd2-ad14-5d96ae070811",
+            "sourceColumn": "item_a",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "item_b",
+            "dataType": "string",
+            "lineageTag": "04d3f678-9be1-44ea-aaae-0d18970a0c08",
+            "sourceColumn": "item_b",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "baskets_together",
+            "dataType": "int64",
+            "lineageTag": "b303d119-8295-47d0-abbe-4c1b541a1535",
+            "sourceColumn": "baskets_together",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lift",
+            "dataType": "double",
+            "lineageTag": "c315ce3c-0fdf-4ab6-ad24-f96624ed3309",
+            "sourceColumn": "lift",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "6134ec6e-ea38-4d3a-94b0-de525019be3a",
+        "partitions": [
+          {
+            "name": "basket_pairs",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(Text.BeforeDelimiter(Text.TrimEnd(DataFolder, \"\\\"), \"\\\", {0, RelativePosition.FromEnd}) & \"\\reports\\basket_pairs.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Upper = Table.TransformColumnNames(Headers, Text.Upper),",
+                "    Kept = Table.SelectColumns(Upper, {\"ITEM_A\", \"ITEM_B\", \"BASKETS_TOGETHER\", \"LIFT\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"ITEM_A\", type text}, {\"ITEM_B\", type text}, {\"BASKETS_TOGETHER\", Int64.Type}, {\"LIFT\", type number}}, \"en-US\"),",
+                "    Renamed = Table.RenameColumns(Typed, {{\"ITEM_A\", \"item_a\"}, {\"ITEM_B\", \"item_b\"}, {\"BASKETS_TOGETHER\", \"baskets_together\"}, {\"LIFT\", \"lift\"}})",
+                "in",
+                "    Renamed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

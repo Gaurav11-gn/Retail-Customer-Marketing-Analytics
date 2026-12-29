@@ -1,0 +1,21 @@
+Total Sales = SUM ( fact_transactions[sales_value] )
+Total Baskets = DISTINCTCOUNT ( fact_transactions[basket_id] )
+Active Households = DISTINCTCOUNT ( fact_transactions[household_key] )
+Average Basket Value = DIVIDE ( [Total Sales], [Total Baskets] )
+Trips per Household = DIVIDE ( [Total Baskets], [Active Households] )
+
+Repeat Purchase Rate =
+VAR Buyers = VALUES ( fact_transactions[household_key] )
+VAR Repeaters = FILTER ( Buyers, CALCULATE ( DISTINCTCOUNT ( fact_transactions[day] ) ) >= 2 )
+RETURN DIVIDE ( COUNTROWS ( Repeaters ), COUNTROWS ( Buyers ) )
+
+Household Sales Contribution = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( dim_household ) ) )
+Product Sales Share = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( dim_product ) ) )
+RFM Segment Households = DISTINCTCOUNT ( v_rfm[household_key] )
+
+Campaign Assignments = COUNTROWS ( bridge_household_campaign )
+Coupon Redemptions = COUNTROWS ( fact_coupon_redemption )
+Household Redemption Rate =
+VAR Assigned = SUMMARIZE ( bridge_household_campaign, bridge_household_campaign[household_key], bridge_household_campaign[campaign] )
+VAR Redeemed = SUMMARIZE ( fact_coupon_redemption, fact_coupon_redemption[household_key], fact_coupon_redemption[campaign] )
+RETURN DIVIDE ( COUNTROWS ( INTERSECT ( Assigned, Redeemed ) ), COUNTROWS ( Assigned ) )
