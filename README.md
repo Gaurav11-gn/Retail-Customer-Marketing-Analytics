@@ -1,4 +1,4 @@
-# Retail Customer \& Marketing Analytics
+# Retail Customer & Marketing Analytics
 
 How can a retailer improve customer retention, purchase frequency and promotion effectiveness using transaction data?
 
@@ -23,19 +23,19 @@ Sales value is not profit.
 
 ### Executive overview
 
-!\[Executive overview](powerbi/screenshots/Executive%20overview.png)
+![Executive overview](powerbi/screenshots/Executive%20overview.png)
 
 ### Customer intelligence
 
-!\[Customer intelligence](powerbi/screenshots/Customer%20Intelligence.png)
+![Customer intelligence](powerbi/screenshots/Customer%20Intelligence.png)
 
 ### Marketing and coupons
 
-!\[Marketing and coupons](powerbi/screenshots/Marketing%20and%20Coupons.png)
+![Marketing and coupons](powerbi/screenshots/Marketing%20and%20Coupons.png)
 
 ### Products and categories
 
-!\[Products and categories](powerbi/screenshots/Products%20and%20Categories.png)
+![Products and categories](powerbi/screenshots/Products%20and%20Categories.png)
 
 ## Project status
 
@@ -43,8 +43,8 @@ Sales value is not profit.
 |-|-|
 |Data validation, EDA, RFM, statistics|Python notebooks|
 |Power BI dashboard|Four pages built; review in progress|
-|MySQL|Database loaded and analysis run on MySQL 8.0; row counts and sales totals match \||
-|Findings and recommendations|In progress|
+|MySQL|Database loaded and analysis run on MySQL 8.0; row counts and sales totals match|
+|Findings and recommendations|Completed; see the reports folder|
 
 ## Folders
 
@@ -58,8 +58,8 @@ Sales value is not profit.
 1. Put the seven CSV files in `dataset/`.
 2. `pip install -r requirements.txt`
 3. Run notebooks 01 to 04 from the `python` folder.
-4. `python python/prepare\_data.py`
-5. Open `powerbi/retail\_analytics.pbip`, set the `DataFolder` parameter to your `dataset` folder, and refresh.
+4. `python python/prepare_data.py`
+5. Open `powerbi/retail_analytics.pbip`, set the `DataFolder` parameter to your `dataset` folder, and refresh.
 
 ## Limitations
 
